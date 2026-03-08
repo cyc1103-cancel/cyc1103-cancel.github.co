@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>14天歐洲美食＋名勝＋聖誕之旅｜Paris → Nice → Amsterdam → Munich</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body{
+      background:
+        radial-gradient(1200px 600px at 15% 0%, rgba(56,189,248,.14) 0%, rgba(56,189,248,0) 60%),
+        radial-gradient(900px 500px at 85% 10%, rgba(99,102,241,.10) 0%, rgba(99,102,241,0) 60%),
+        linear-gradient(180deg, rgba(224,242,254,.55) 0%, rgba(239,246,255,.55) 40%, rgba(248,250,252,.72) 100%);
+      min-height: 100vh;
+    }
+    .glass{
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .shadow-soft{ box-shadow: 0 14px 34px rgba(15,23,42,.10); }
+    .badge{ border: 1px solid rgba(15,23,42,.12); }
+    .card{ border: 1px solid rgba(15,23,42,.10); }
+    .mono{ font-variant-numeric: tabular-nums; }
+    .link{ text-decoration: underline; text-underline-offset: 3px; }
+    .tab-active{ border-bottom: 2px solid rgb(15 23 42); color: rgb(15 23 42); }
+    .tab-inactive{ border-bottom: 2px solid transparent; color: rgb(71 85 105); }
+    .tabs-scroll{
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs-scroll::-webkit-scrollbar{ display:none; }
+    input, select, textarea{ font-size: 16px; }
+    .pill-green { background:#ecfdf5; color:#065f46; }
+    .pill-amber { background:#fffbeb; color:#92400e; }
+    .pill-rose { background:#fff1f2; color:#9f1239; }
+    .pill-sky { background:#eff6ff; color:#1d4ed8; }
+    .section-title{ letter-spacing:.01em; }
+
+    @media print{
+      header, #btnPrint { display:none !important; }
+      body { background:#fff !important; }
+      .glass { background:#fff !important; }
+    }
+  </style>
+</head>
+<body class="text-slate-900">
+  <header class="sticky top-0 z-50 border-b border-slate-200/70 glass">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-start sm:items-center justify-between py-4 gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-semibold tracking-tight truncate">
+              14天｜巴黎 → 尼斯/南法 → 阿姆斯特丹 → 慕尼黑｜美食＋名勝＋聖誕
+            </h1>
+            <span class="badge rounded-full px-3 py-1 text-xs bg-white/60">2026/11/22–12/05</span>
+            <span class="badge rounded-full px-3 py-1 text-xs bg-white/60">二人同行</span>
+            <span class="badge rounded-full px-3 py-1 text-xs bg-white/60">JAVIS Travel System</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Hong Kong → Paris → Nice → Amsterdam → Munich → Hong Kong
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btnPrint" class="hidden sm:inline-flex items-center rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+            列印 / 存成 PDF
+          </button>
+          <button id="btnJumpNearest" class="hidden sm:inline-flex items-center rounded-lg bg-white/70 px-3 py-2 text-sm font-semibold text-slate-800 border border-slate-200 hover:bg-white">
+            跳到最接近行程日
+          </button>
+        </div>
+      </div>
+
+      <nav class="tabs-scroll pb-3">
+        <div class="flex gap-x-5 gap-y-2 text-sm font-semibold whitespace-nowrap">
+          <button class="navBtn tab-active py-2" data-target="overview">行程總覽</button>
+          <button class="navBtn tab-inactive py-2" data-target="bookings">已確認預訂</button>
+          <button class="navBtn tab-inactive py-2" data-target="daily">每日行程</button>
+          <button class="navBtn tab-inactive py-2" data-target="transport">交通住宿</button>
+          <button class="navBtn tab-inactive py-2" data-target="food">美食地圖</button>
+          <button class="navBtn tab-inactive py-2" data-target="shopping">巴黎購物清單</button>
+          <button class="navBtn tab-inactive py-2" data-target="costs">費用統計</button>
+          <button class="navBtn tab-inactive py-2" data-target="flex">彈性旅遊</button>
+          <button class="navBtn tab-inactive py-2" data-target="prep">行前準備</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+    <!-- OVERVIEW -->
+    <section id="overview" class="pageSection">
+      <div class="grid lg:grid-cols-3 gap-4 sm:gap-6">
+        <div class="lg:col-span-2">
+          <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-lg sm:text-xl font-semibold section-title">旅程總覽</h2>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="badge rounded-full px-3 py-1 bg-white/60">Paris 3 nights</span>
+                <span class="badge rounded-full px-3 py-1 bg-white/60">Nice 5 nights</span>
+                <span class="badge rounded-full px-3 py-1 bg-white/60">Amsterdam 2 nights</span>
+                <span class="badge rounded-full px-3 py-1 bg-white/60">Munich 3 nights</span>
+              </div>
+            </div>
+            <p class="text-slate-600 mt-2 text-sm">
+              這個版本為最終 SPA 第一版藍圖：包含 14 天每日時間表、已確認航班與酒店、交通動線、城市美食地圖、巴黎購物勾選器、費用統計、雨天備案與行李清單。
+            </p>
+
+            <div class="mt-5 overflow-x-auto rounded-xl border border-slate-200 bg-white/60">
+              <table class="min-w-[760px] w-full text-sm">
+                <thead>
+                  <tr class="text-left text-slate-600">
+                    <th class="py-2 px-3">Day</th>
+                    <th class="py-2 px-3">日期</th>
+                    <th class="py-2 px-3">城市</th>
+                    <th class="py-2 px-3">主題</th>
+                    <th class="py-2 px-3">強度</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewTable" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+
+            <div class="mt-5 grid md:grid-cols-3 gap-3">
+              <div class="rounded-xl border border-slate-200 bg-white/70 p-4">
+                <div class="text-xs text-slate-500">已確認預訂數</div>
+                <div class="mt-1 text-2xl font-semibold mono" id="confirmedCount">0</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white/70 p-4">
+                <div class="text-xs text-slate-500">已確認費用</div>
+                <div class="mt-1 text-2xl font-semibold mono">HKD <span id="confirmedExpenseTop">0</span></div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white/70 p-4">
+                <div class="text-xs text-slate-500">旅程風格</div>
+                <div class="mt-1 text-sm font-semibold">美食・名勝・海岸線・聖誕市集</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 space-y-4 sm:space-y-6">
+          <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+            <h3 class="text-base sm:text-lg font-semibold">JAVIS 已整合內容</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700 list-disc pl-5">
+              <li>14 天逐日時間表</li>
+              <li>已確認航班 / 酒店 / 訂單 / 費用</li>
+              <li>每日交通預估時間與票價</li>
+              <li>每日行程強度評分</li>
+              <li>每日雨天 / 疲累備案</li>
+              <li>Google Maps 點對點連結</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+            <h3 class="text-base sm:text-lg font-semibold">旅程關鍵更新</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700 list-disc pl-5">
+              <li>巴黎羅浮宮改為外圍打卡，不入館</li>
+              <li>巴黎 Day 3 保留 5 小時購物</li>
+              <li>Nice 行程改為 Monaco + Menton、Cannes + Antibes、Château de Crémat</li>
+              <li>Amsterdam 已加入 Anne Frank、Van Gogh、Rijksmuseum、Jordaan、紅燈區</li>
+              <li>Munich 已採用方案 A，加入 3 座美教堂</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKINGS -->
+    <section id="bookings" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <h2 class="text-lg sm:text-xl font-semibold section-title">已確認預訂</h2>
+        <p class="text-slate-600 mt-2 text-sm">所有已確認航班、酒店、預訂平台、訂單號碼與費用。</p>
+
+        <div class="mt-6 grid xl:grid-cols-2 gap-4" id="bookingCards"></div>
+      </div>
+    </section>
+
+    <!-- DAILY -->
+    <section id="daily" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-semibold section-title">每日行程 Timeline</h2>
+            <p class="text-slate-600 mt-1 text-sm">
+              每天提供：時間表、活動、地點、點對點交通、預估移動時間與票價、行程強度、雨天備案。
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 w-full lg:w-auto">
+            <div class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm w-full sm:w-[320px]">
+              <label class="text-xs text-slate-500">搜尋</label>
+              <input id="dailySearch" class="w-full outline-none bg-transparent" placeholder="例如：Versailles / Monaco / Anne Frank / Munich..." />
+            </div>
+            <button id="btnExpandAll" class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold hover:bg-slate-50">
+              全部展開
+            </button>
+            <button id="btnCollapseAll" class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold hover:bg-slate-50">
+              全部收合
+            </button>
+          </div>
+        </div>
+
+        <div id="dayCards" class="mt-5 space-y-3 sm:space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- TRANSPORT -->
+    <section id="transport" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <h2 class="text-lg sm:text-xl font-semibold section-title">交通住宿</h2>
+        <p class="text-slate-600 mt-2 text-sm">整合城市之間移動、酒店位置優勢與前往機場/車站的建議出發時間。</p>
+
+        <div class="mt-6 grid lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4 overflow-x-auto">
+            <h3 class="font-semibold">城市間交通摘要</h3>
+            <table class="min-w-[760px] w-full text-sm mt-3">
+              <thead>
+                <tr class="text-left text-slate-600">
+                  <th class="py-2 px-3">日期</th>
+                  <th class="py-2 px-3">路段</th>
+                  <th class="py-2 px-3">方式</th>
+                  <th class="py-2 px-3">出發</th>
+                  <th class="py-2 px-3">抵達</th>
+                  <th class="py-2 px-3">備註</th>
+                </tr>
+              </thead>
+              <tbody id="transportTable" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <div class="space-y-4">
+            <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+              <h3 class="font-semibold">住宿位置分析</h3>
+              <div id="hotelLocationCards" class="mt-3 space-y-3"></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+              <h3 class="font-semibold">機場 / 車站建議</h3>
+              <div class="mt-3 text-sm text-slate-700 space-y-2" id="transferAdvice"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOD -->
+    <section id="food" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-semibold section-title">美食地圖</h2>
+            <p class="text-slate-600 mt-1 text-sm">按城市與類型篩選。此頁不直接嵌進每日行程，但可作為每晚晚餐/咖啡/甜點快速查找清單。</p>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-2 w-full lg:w-auto">
+            <div class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
+              <label class="text-xs text-slate-500">城市</label>
+              <select id="foodCity" class="w-full outline-none bg-transparent">
+                <option value="ALL">全部</option>
+              </select>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
+              <label class="text-xs text-slate-500">分類</label>
+              <select id="foodTag" class="w-full outline-none bg-transparent">
+                <option value="ALL">全部</option>
+              </select>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
+              <label class="text-xs text-slate-500">搜尋</label>
+              <input id="foodSearch" class="w-full outline-none bg-transparent" placeholder="例如：seafood / bistro / beer hall..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2">
+            <div id="foodList" class="space-y-3"></div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <h3 class="font-semibold">使用方式</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700 list-disc pl-5">
+              <li>先按城市篩選，再看類型</li>
+              <li>晚餐主餐廳建議提前 1–3 天決定</li>
+              <li>行程較滿的日子可選 Near Hotel / Casual</li>
+              <li>需要情侶浪漫感時，可優先選海景 / canal / beer hall 經典場景</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOPPING -->
+    <section id="shopping" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-semibold section-title">巴黎 Day 3 購物清單</h2>
+            <p class="text-slate-600 mt-1 text-sm">
+              購物路線：Galeries Lafayette → Printemps → Le Bon Marché + La Grande Épicerie。可勾選、改單價、改數量，自動小計。
+            </p>
+          </div>
+          <button id="btnResetShopping" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
+            重置
+          </button>
+        </div>
+
+        <div class="mt-5 grid lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <div class="mt-2 flex flex-wrap gap-3 text-sm">
+              <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=Galeries+Lafayette+Haussmann">老佛爺 Maps</a>
+              <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=Printemps+Haussmann">春天百貨 Maps</a>
+              <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=Le+Bon+March%C3%A9">Le Bon Marché Maps</a>
+              <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=La+Grande+%C3%89picerie+de+Paris">La Grande Épicerie Maps</a>
+            </div>
+
+            <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white/70">
+              <table class="min-w-[720px] w-full text-sm">
+                <thead>
+                  <tr class="text-left text-slate-600">
+                    <th class="py-2 px-3">選擇</th>
+                    <th class="py-2 px-3">類別</th>
+                    <th class="py-2 px-3">單價（EUR）</th>
+                    <th class="py-2 px-3">數量</th>
+                    <th class="py-2 px-3">小計（EUR）</th>
+                  </tr>
+                </thead>
+                <tbody id="shoppingRows" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <div class="text-sm text-slate-600">預算小計（EUR）</div>
+            <div class="mt-2 text-3xl font-semibold tracking-tight mono">
+              € <span id="shoppingSubtotal">0</span>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="text-xs text-slate-600">已選項目</div>
+                <div class="mt-1 text-lg font-semibold"><span id="shoppingCount">0</span> 項</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="text-xs text-slate-600">總件數</div>
+                <div class="mt-1 text-lg font-semibold"><span id="shoppingQtyTotal">0</span> 件</div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label class="text-xs text-slate-600">備註</label>
+              <textarea id="shoppingNotes" class="mt-1 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm outline-none focus:ring-2 focus:ring-slate-200"
+                rows="5" placeholder="品牌 / 型號 / 色號 / 退稅 / 送禮對象..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COSTS -->
+    <section id="costs" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-semibold section-title">費用統計</h2>
+            <p class="text-slate-600 mt-1 text-sm">包含已確認費用與可調整的預估費用。圖表會即時更新。</p>
+          </div>
+          <button id="btnResetCosts" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
+            重置估算
+          </button>
+        </div>
+
+        <div class="mt-5 grid lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 rounded-2xl border border-slate-200 bg-white/60 p-4 overflow-x-auto">
+            <table class="min-w-[920px] w-full text-sm">
+              <thead>
+                <tr class="text-left text-slate-600">
+                  <th class="py-2 px-3">納入</th>
+                  <th class="py-2 px-3">類別</th>
+                  <th class="py-2 px-3">項目</th>
+                  <th class="py-2 px-3">單價（HKD / EUR）</th>
+                  <th class="py-2 px-3">數量</th>
+                  <th class="py-2 px-3">幣別</th>
+                  <th class="py-2 px-3">小計</th>
+                </tr>
+              </thead>
+              <tbody id="costRows" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <div class="text-sm text-slate-600">已確認支出（HKD）</div>
+            <div class="mt-1 text-3xl font-semibold mono">HKD <span id="confirmedExpenseCard">0</span></div>
+
+            <div class="mt-4 text-sm text-slate-600">目前總估算（僅統計被勾選項目）</div>
+            <div class="mt-1 text-3xl font-semibold mono"><span id="costTotal">0</span></div>
+
+            <div class="mt-4">
+              <div class="text-xs text-slate-600">分類小計</div>
+              <div id="costBreakdown" class="mt-2 space-y-2 text-sm"></div>
+            </div>
+
+            <div class="mt-5">
+              <canvas id="costChart" height="220"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLEX -->
+    <section id="flex" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <h2 class="text-lg sm:text-xl font-semibold section-title">彈性旅遊（雨天 / 太累 / 排隊過長）</h2>
+        <p class="text-slate-600 mt-2 text-sm">按城市整理的備用方案，也會在每日行程裡附上當日替代建議。</p>
+        <div class="mt-6 grid lg:grid-cols-2 gap-4" id="flexCards"></div>
+      </div>
+    </section>
+
+    <!-- PREP -->
+    <section id="prep" class="pageSection hidden">
+      <div class="rounded-2xl bg-white/80 shadow-soft card p-4 sm:p-6">
+        <h2 class="text-lg sm:text-xl font-semibold section-title">行前準備</h2>
+        <p class="text-slate-600 mt-2 text-sm">可勾選保存的行李清單 + 歐洲緊急電話 + 旅遊提醒。</p>
+
+        <div class="mt-6 grid lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-semibold">行李清單</h3>
+              <button id="btnResetPack" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold hover:bg-slate-50">重置</button>
+            </div>
+            <div id="packList" class="mt-3 space-y-3"></div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white/60 p-4">
+            <h3 class="font-semibold">緊急電話 / 重要提醒</h3>
+            <div class="mt-3 space-y-3 text-sm">
+              <div class="rounded-xl bg-white border border-slate-200 p-3">
+                <div class="font-semibold">EU 通用緊急電話</div>
+                <div class="mt-1 text-slate-700">112</div>
+              </div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3">
+                <div class="font-semibold">法國</div>
+                <div class="mt-1 text-slate-700">15（醫療）｜17（警察）｜18（消防）｜112（通用）</div>
+              </div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3">
+                <div class="font-semibold">荷蘭</div>
+                <div class="mt-1 text-slate-700">112（緊急）｜0900 8844（非緊急警察）</div>
+              </div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3">
+                <div class="font-semibold">德國</div>
+                <div class="mt-1 text-slate-700">112（救護/消防）｜110（警察）</div>
+              </div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3">
+                <div class="font-semibold">旅遊提醒</div>
+                <ul class="mt-1 text-slate-700 list-disc pl-5 space-y-1">
+                  <li>Anne Frank House、Van Gogh Museum、Neuschwanstein 建議提前訂票</li>
+                  <li>冬季歐洲氣溫低，需帽、圍巾、手套與防滑鞋</li>
+                  <li>聖誕市集晚上最美，但請保暖</li>
+                  <li>紅燈區只宜觀光，嚴禁拍照</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10">
+    <div class="text-xs text-slate-500">
+      JAVIS Travel SPA · First Final Draft · Responsive for desktop and mobile
+    </div>
+  </footer>
+
+  <script>
+    /***********************
+     * Helpers
+     ************************/
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+    const fmt = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
+    const gmap = (q) => `https://www.google.com/maps?q=${encodeURIComponent(q)}`;
+
+    function loadLS(key, fallback){
+      try{
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      }catch(e){ return fallback; }
+    }
+    function saveLS(key, value){
+      try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+    }
+
+    function intensityPill(level){
+      if(level === "輕鬆") return '<span class="badge rounded-full px-3 py-1 text-xs pill-green">輕鬆</span>';
+      if(level === "中等") return '<span class="badge rounded-full px-3 py-1 text-xs pill-amber">中等</span>';
+      return '<span class="badge rounded-full px-3 py-1 text-xs pill-rose">較滿</span>';
+    }
+
+    /***********************
+     * SPA Navigation
+     ************************/
+    const sections = $$('.pageSection');
+    const navBtns = $$('.navBtn');
+
+    function showSection(id){
+      sections.forEach(s => s.classList.toggle('hidden', s.id !== id));
+      navBtns.forEach(b => {
+        const active = b.dataset.target === id;
+        b.classList.toggle('tab-active', active);
+        b.classList.toggle('tab-inactive', !active);
+      });
+      const activeBtn = navBtns.find(b => b.dataset.target === id);
+      if(activeBtn) activeBtn.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+      window.scrollTo({ top:0, behavior:'smooth' });
+    }
+
+    navBtns.forEach(btn => btn.addEventListener('click', () => showSection(btn.dataset.target)));
+    $('#btnPrint').addEventListener('click', () => window.print());
+
+    /***********************
+     * Data
+     ************************/
+    const bookings = [
+      {
+        type:"flight", city:"Paris", title:"Hong Kong → Paris", provider:"Cathay Pacific", code:"CX261",
+        date:"2026-11-22", depart:"00:25 HKG", arrive:"07:35 CDG", platform:"-", order:"-",
+        cost:null, currency:"HKD", maps:[gmap("Hong Kong International Airport"), gmap("Paris Charles de Gaulle Airport")]
+      },
+      {
+        type:"hotel", city:"Paris", title:"Hôtel Régence Étoile", provider:"Hotel", code:"-",
+        date:"2026-11-22 → 2026-11-25", depart:"Check-in", arrive:"Check-out", platform:"-", order:"-",
+        cost:null, currency:"HKD", maps:[gmap("Hôtel Régence Étoile Paris")]
+      },
+      {
+        type:"flight", city:"Nice", title:"Paris → Nice", provider:"Air France", code:"AF7316",
+        date:"2026-11-25", depart:"19:45 CDG", arrive:"21:20 NCE", platform:"Mytrip", order:"1117-856-835",
+        cost:2570, currency:"HKD", maps:[gmap("Paris Charles de Gaulle Airport"), gmap("Nice Côte d'Azur Airport")]
+      },
+      {
+        type:"hotel", city:"Nice", title:"DoubleTree by Hilton Nice Centre Iconic", provider:"Hotel", code:"-",
+        date:"2026-11-25 → 2026-11-30", depart:"Check-in ~22:00", arrive:"Check-out", platform:"Agoda", order:"-",
+        cost:6540, currency:"HKD", maps:[gmap("DoubleTree by Hilton Nice Centre Iconic")]
+      },
+      {
+        type:"flight", city:"Amsterdam", title:"Nice → Amsterdam", provider:"Air France", code:"AF3177",
+        date:"2026-11-30", depart:"12:20 NCE", arrive:"14:25 AMS", platform:"Mytrip", order:"1112-225-812",
+        cost:3070, currency:"HKD", maps:[gmap("Nice Côte d'Azur Airport"), gmap("Amsterdam Schiphol Airport")]
+      },
+      {
+        type:"hotel", city:"Amsterdam", title:"ibis Amsterdam Centre", provider:"Hotel", code:"-",
+        date:"2026-11-30 → 2026-12-02", depart:"Check-in ~15:30", arrive:"Check-out", platform:"Agoda", order:"-",
+        cost:2383, currency:"HKD", maps:[gmap("ibis Amsterdam Centre")]
+      },
+      {
+        type:"flight", city:"Munich", title:"Amsterdam → Munich", provider:"KLM", code:"KL1857",
+        date:"2026-12-02", depart:"17:50 AMS", arrive:"19:15 MUC", platform:"Mytrip", order:"1117-137-299",
+        cost:3245, currency:"HKD", maps:[gmap("Amsterdam Schiphol Airport"), gmap("Munich Airport")]
+      },
+      {
+        type:"hotel", city:"Munich", title:"Stay KooooK Munich City", provider:"Hotel", code:"-",
+        date:"2026-12-02 → 2026-12-05", depart:"Check-in ~20:00", arrive:"Check-out", platform:"Agoda (Katherine)", order:"-",
+        cost:3433, currency:"HKD", maps:[gmap("Stay KooooK Munich City")]
+      },
+      {
+        type:"flight", city:"Hong Kong", title:"Munich → Hong Kong", provider:"Cathay Pacific", code:"CX300",
+        date:"2026-12-05", depart:"12:00 MUC", arrive:"06:00 (+1) HKG", platform:"-", order:"-",
+        cost:null, currency:"HKD", maps:[gmap("Munich Airport"), gmap("Hong Kong International Airport")]
+      }
+    ];
+
+    const intercity = [
+      { date:"2026-11-22", route:"Hong Kong → Paris", mode:"Flight", depart:"00:25", arrive:"07:35", note:"CX261" },
+      { date:"2026-11-25", route:"Paris → Nice", mode:"Flight", depart:"19:45", arrive:"21:20", note:"AF7316" },
+      { date:"2026-11-30", route:"Nice → Amsterdam", mode:"Flight", depart:"12:20", arrive:"14:25", note:"AF3177" },
+      { date:"2026-12-02", route:"Amsterdam → Munich", mode:"Flight", depart:"17:50", arrive:"19:15", note:"KL1857" },
+      { date:"2026-12-05", route:"Munich → Hong Kong", mode:"Flight", depart:"12:00", arrive:"06:00 (+1)", note:"CX300" }
+    ];
+
+    const hotelsSummary = [
+      {
+        title:"Hôtel Régence Étoile",
+        city:"Paris",
+        note:"靠近 Arc de Triomphe / Charles de Gaulle–Étoile，巴黎動線很強。",
+        bullets:["步行可到凱旋門", "香榭一帶交通方便", "適合抵達日與離境日前往 CDG"],
+        map:gmap("Hôtel Régence Étoile Paris")
+      },
+      {
+        title:"DoubleTree by Hilton Nice Centre Iconic",
+        city:"Nice",
+        note:"靠近 Nice Ville / Jean Médecin，去火車站、電車、購物街都方便。",
+        bullets:["去 Monaco / Cannes / Menton 很順", "近 Avenue Jean Médecin", "市內與機場交通都方便"],
+        map:gmap("DoubleTree by Hilton Nice Centre Iconic")
+      },
+      {
+        title:"ibis Amsterdam Centre",
+        city:"Amsterdam",
+        note:"就在 Amsterdam Centraal 附近，對你們 2 天行程極有優勢。",
+        bullets:["步行到車站約 2 分鐘", "去 Zaanse Schans / 機場都省力", "到紅燈區 / Dam Square 很近"],
+        map:gmap("ibis Amsterdam Centre")
+      },
+      {
+        title:"Stay KooooK Munich City",
+        city:"Munich",
+        note:"靠近 Hauptbahnhof 與舊城區之間，適合市集與回程機場。",
+        bullets:["近 Munich Hbf", "去 Marienplatz 可步行或搭車", "前往機場動線清晰"],
+        map:gmap("Stay KooooK Munich City")
+      }
+    ];
+
+    const transferAdvice = [
+      "巴黎 → CDG（25 Nov）：建議 17:15–17:30 左右離開市區，預留 2 小時辦理內陸航班。",
+      "Nice 酒店 → NCE（30 Nov）：建議 10:50–11:00 左右出發，預留機場流程。",
+      "ibis Amsterdam Centre → Schiphol（2 Dec）：13:45 前後離開酒店即可，14:00 左右到機場非常穩妥。",
+      "Munich 酒店 → MUC（5 Dec）：建議 08:30 左右出發，09:20–09:30 到機場。"
+    ];
+
+    const dailyTrips = [
+      {
+        day:1, date:"2026-11-22", city:"Paris", title:"抵達巴黎｜凱旋門、香榭大道、杜樂麗、塞納河",
+        intensity:"中等",
+        theme:"Arrival + classic landmarks",
+        rainAlt:"如太累或下雨，可刪減自由之火與塞納河段，改酒店附近 café + 提前晚餐。",
+        transitBudget:"市內交通約 EUR 8–20（地鐵 / 計程車混合）",
+        rows:[
+          { time:"07:35", activity:"抵達 CDG、入境、取行李", place:"Paris CDG", transport:"-", estimate:"45–75 分鐘", fare:"-", maps:[gmap("Paris Charles de Gaulle Airport")] },
+          { time:"09:00", activity:"前往酒店寄存行李", place:"Hôtel Régence Étoile", transport:"RER / 計程車", estimate:"60–90 分鐘", fare:"EUR 12–60", maps:[gmap("Hôtel Régence Étoile Paris")] },
+          { time:"10:30", activity:"凱旋門", place:"Arc de Triomphe", transport:"步行", estimate:"10–12 分鐘", fare:"-", maps:[gmap("Arc de Triomphe")] },
+          { time:"12:00", activity:"香榭麗舍大道散步", place:"Champs-Élysées", transport:"步行", estimate:"沿路即到", fare:"-", maps:[gmap("Champs-Élysées")] },
+          { time:"14:30", activity:"自由之火 Flamme de la Liberté", place:"Pont de l'Alma", transport:"地鐵/步行", estimate:"20–35 分鐘", fare:"EUR 2–4", maps:[gmap("Flamme de la Liberté Paris")] },
+          { time:"15:30", activity:"協和廣場 → 杜樂麗花園", place:"Paris", transport:"步行 / 地鐵", estimate:"25–40 分鐘", fare:"EUR 2–4", maps:[gmap("Place de la Concorde"), gmap("Tuileries Garden")] },
+          { time:"17:00", activity:"塞納河畔黃昏散步", place:"Seine River", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Seine River Paris")] },
+          { time:"19:00", activity:"晚餐 + 返回酒店", place:"Paris", transport:"地鐵 / 計程車", estimate:"15–35 分鐘", fare:"EUR 2–20", maps:[gmap("Paris")] }
+        ]
+      },
+      {
+        day:2, date:"2026-11-23", city:"Paris", title:"Mont Saint-Michel 全日團",
+        intensity:"較滿",
+        theme:"Full-day excursion",
+        rainAlt:"此日以 tour 為主，請做好保暖、防風、防雨準備。",
+        transitBudget:"團費另算；市區往返集合點約 EUR 4–20",
+        rows:[
+          { time:"06:30", activity:"早餐 / 出門", place:"Paris", transport:"-", estimate:"-", fare:"-", maps:[gmap("Paris")] },
+          { time:"07:00–07:30", activity:"前往集合點", place:"Paris meeting point", transport:"地鐵 / 計程車", estimate:"15–40 分鐘", fare:"EUR 2–20", maps:[gmap("Paris")] },
+          { time:"08:00–20:00", activity:"Mont Saint-Michel 全日團", place:"Normandy", transport:"Tour bus", estimate:"全日", fare:"-", maps:[gmap("Mont Saint-Michel")] },
+          { time:"20:30", activity:"回巴黎 / 晚餐 / 休息", place:"Paris", transport:"-", estimate:"-", fare:"-", maps:[gmap("Paris")] }
+        ]
+      },
+      {
+        day:3, date:"2026-11-24", city:"Paris", title:"凡爾賽宮 + 5 小時購物",
+        intensity:"較滿",
+        theme:"Versailles + Shopping",
+        rainAlt:"若天冷或下雨，凡爾賽可縮短花園，把時間放回巴黎購物。",
+        transitBudget:"巴黎↔凡爾賽約 EUR 8–20；市內購物點轉移約 EUR 6–25",
+        rows:[
+          { time:"08:00", activity:"前往凡爾賽宮", place:"Versailles", transport:"RER / 計程車", estimate:"45–75 分鐘", fare:"EUR 8–50", maps:[gmap("Château de Versailles")] },
+          { time:"09:15–12:15", activity:"凡爾賽宮＋花園核心區", place:"Versailles", transport:"步行", estimate:"3 小時", fare:"-", maps:[gmap("Palace of Versailles")] },
+          { time:"12:30", activity:"簡單午餐", place:"Versailles / 回程途中", transport:"-", estimate:"-", fare:"-", maps:[gmap("Versailles")] },
+          { time:"14:30–16:30", activity:"Galeries Lafayette", place:"Paris", transport:"RER / 地鐵", estimate:"45–75 分鐘", fare:"EUR 4–8", maps:[gmap("Galeries Lafayette Haussmann")] },
+          { time:"16:40–18:00", activity:"Printemps", place:"Paris", transport:"步行", estimate:"5–10 分鐘", fare:"-", maps:[gmap("Printemps Haussmann")] },
+          { time:"18:30–19:30+", activity:"Le Bon Marché + La Grande Épicerie", place:"Paris", transport:"地鐵 / 計程車", estimate:"20–35 分鐘", fare:"EUR 2–20", maps:[gmap("Le Bon Marché"), gmap("La Grande Épicerie de Paris")] }
+        ]
+      },
+      {
+        day:4, date:"2026-11-25", city:"Paris → Nice", title:"羅浮宮外圍、杜樂麗、塞納河，晚上飛 Nice",
+        intensity:"中等",
+        theme:"Louvre outer photo + flight",
+        rainAlt:"若下雨可縮短戶外段，提早回酒店取行李再去機場。",
+        transitBudget:"市內約 EUR 8–20；往機場 EUR 12–60",
+        rows:[
+          { time:"09:30", activity:"羅浮宮外圍金字塔打卡", place:"Louvre", transport:"地鐵", estimate:"25–35 分鐘", fare:"EUR 2–4", maps:[gmap("Musée du Louvre")] },
+          { time:"10:30", activity:"杜樂麗花園散步", place:"Tuileries Garden", transport:"步行", estimate:"3–8 分鐘", fare:"-", maps:[gmap("Tuileries Garden")] },
+          { time:"12:00", activity:"塞納河畔散步＋輕午餐", place:"Paris", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Seine River Paris")] },
+          { time:"15:30", activity:"回酒店取行李", place:"Paris", transport:"地鐵 / 計程車", estimate:"25–45 分鐘", fare:"EUR 2–20", maps:[gmap("Hôtel Régence Étoile Paris")] },
+          { time:"17:30", activity:"前往 CDG", place:"Paris CDG", transport:"RER / 計程車", estimate:"45–90 分鐘", fare:"EUR 12–60", maps:[gmap("Paris Charles de Gaulle Airport")] },
+          { time:"19:45", activity:"AF7316 起飛", place:"CDG → NCE", transport:"Flight", estimate:"1h35", fare:"已預訂", maps:[gmap("Nice Côte d'Azur Airport")] },
+          { time:"21:20–22:15", activity:"抵達 Nice → 前往酒店", place:"DoubleTree by Hilton Nice Centre Iconic", transport:"Tram / Taxi", estimate:"25–45 分鐘", fare:"EUR 2–25", maps:[gmap("DoubleTree by Hilton Nice Centre Iconic")] }
+        ]
+      },
+      {
+        day:5, date:"2026-11-26", city:"Nice", title:"Nice Old Town + Château de Crémat 酒莊",
+        intensity:"中等",
+        theme:"Old Town + wine tasting",
+        rainAlt:"如遇雨，可縮短 Castle Hill，保留酒莊，海濱散步改 café。",
+        transitBudget:"市內約 EUR 8–15；酒店→酒莊 Taxi/Uber 約 EUR 20–35 單程",
+        rows:[
+          { time:"08:30", activity:"早餐", place:"Nice", transport:"-", estimate:"-", fare:"-", maps:[gmap("Nice")] },
+          { time:"09:30", activity:"Vieux Nice 老城散步", place:"Old Town Nice", transport:"步行 / 電車", estimate:"10–20 分鐘", fare:"EUR 0–2", maps:[gmap("Vieux Nice")] },
+          { time:"10:00", activity:"Cours Saleya 市集", place:"Nice", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Cours Saleya Nice")] },
+          { time:"11:00", activity:"Castle Hill 觀景", place:"Colline du Château", transport:"步行", estimate:"15–25 分鐘", fare:"-", maps:[gmap("Colline du Château Nice")] },
+          { time:"12:30", activity:"午餐", place:"Nice Old Town", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Nice Old Town")] },
+          { time:"13:30", activity:"前往酒莊", place:"Château de Crémat", transport:"Taxi / Uber", estimate:"20–25 分鐘", fare:"EUR 20–35", maps:[gmap("Château de Crémat")] },
+          { time:"14:00–16:00", activity:"品酒體驗", place:"Château de Crémat", transport:"-", estimate:"2 小時", fare:"依預訂", maps:[gmap("Château de Crémat")] },
+          { time:"16:30", activity:"Promenade des Anglais", place:"Nice", transport:"Taxi / Tram", estimate:"20–30 分鐘", fare:"EUR 2–25", maps:[gmap("Promenade des Anglais")] },
+          { time:"18:30", activity:"海邊黃昏散步", place:"Nice Beach", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Nice beach")] }
+        ]
+      },
+      {
+        day:6, date:"2026-11-27", city:"Nice", title:"Monaco + Menton 一日",
+        intensity:"中等",
+        theme:"Coastal rail + two towns",
+        rainAlt:"若遇強風雨，可改只去 Monaco，Menton 取消，提早回 Nice。",
+        transitBudget:"TER 火車來回約 EUR 20–35/人；市內步行為主",
+        rows:[
+          { time:"08:45", activity:"火車前往 Monaco", place:"Nice Ville → Monaco", transport:"TER", estimate:"25 分鐘", fare:"EUR 8–12", maps:[gmap("Monaco-Monte-Carlo station")] },
+          { time:"09:30", activity:"Prince’s Palace 區域", place:"Monaco", transport:"步行 / 巴士", estimate:"15–30 分鐘", fare:"EUR 0–2", maps:[gmap("Prince's Palace of Monaco")] },
+          { time:"10:30", activity:"Monaco Cathedral", place:"Monaco", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Monaco Cathedral")] },
+          { time:"11:15", activity:"Monte Carlo Casino 外圍", place:"Monaco", transport:"步行 / 巴士", estimate:"15–30 分鐘", fare:"EUR 0–2", maps:[gmap("Monte Carlo Casino")] },
+          { time:"12:30", activity:"午餐", place:"Monaco", transport:"-", estimate:"-", fare:"-", maps:[gmap("Monaco harbour")] },
+          { time:"13:45", activity:"火車前往 Menton", place:"Monaco → Menton", transport:"TER", estimate:"15 分鐘", fare:"EUR 4–8", maps:[gmap("Menton")] },
+          { time:"14:10", activity:"Menton Old Town", place:"Menton", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Menton Old Town")] },
+          { time:"15:00", activity:"Basilica Saint-Michel", place:"Menton", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Basilica of Saint Michael Archangel, Menton")] },
+          { time:"15:30", activity:"海邊 / 咖啡", place:"Menton", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Menton beach")] },
+          { time:"16:45", activity:"返回 Nice", place:"Menton → Nice", transport:"TER", estimate:"35–45 分鐘", fare:"EUR 8–12", maps:[gmap("Nice Ville Station")] }
+        ]
+      },
+      {
+        day:7, date:"2026-11-28", city:"Nice", title:"Cannes + Antibes 一日",
+        intensity:"中等",
+        theme:"Film city + old town harbor",
+        rainAlt:"若下雨，可略過海濱大道，把時間轉到 Antibes Old Town / Picasso Museum。",
+        transitBudget:"TER 火車來回約 EUR 18–30/人",
+        rows:[
+          { time:"09:00", activity:"火車前往 Cannes", place:"Nice → Cannes", transport:"TER", estimate:"35 分鐘", fare:"EUR 8–12", maps:[gmap("Cannes Station")] },
+          { time:"09:45", activity:"Palais des Festivals", place:"Cannes", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Palais des Festivals et des Congrès de Cannes")] },
+          { time:"10:30", activity:"La Croisette 海濱大道", place:"Cannes", transport:"步行", estimate:"-", fare:"-", maps:[gmap("La Croisette Cannes")] },
+          { time:"12:00", activity:"午餐", place:"Cannes", transport:"-", estimate:"-", fare:"-", maps:[gmap("Cannes")] },
+          { time:"14:00", activity:"火車前往 Antibes", place:"Cannes → Antibes", transport:"TER", estimate:"10–15 分鐘", fare:"EUR 4–6", maps:[gmap("Antibes")] },
+          { time:"14:30", activity:"Antibes Old Town", place:"Antibes", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Vieil Antibes")] },
+          { time:"15:30", activity:"Port Vauban", place:"Antibes", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Port Vauban")] },
+          { time:"16:00", activity:"Picasso Museum（可選）", place:"Antibes", transport:"步行", estimate:"-", fare:"依門票", maps:[gmap("Picasso Museum Antibes")] },
+          { time:"17:30", activity:"返回 Nice", place:"Antibes → Nice", transport:"TER", estimate:"20–30 分鐘", fare:"EUR 6–10", maps:[gmap("Nice Ville Station")] }
+        ]
+      },
+      {
+        day:8, date:"2026-11-29", city:"Nice", title:"Nice 慢遊日",
+        intensity:"輕鬆",
+        theme:"Leisure + sea + shopping",
+        rainAlt:"可把海濱段改成 Matisse Museum / café / shopping。",
+        transitBudget:"市內約 EUR 6–15",
+        rows:[
+          { time:"09:00", activity:"早餐", place:"Nice", transport:"-", estimate:"-", fare:"-", maps:[gmap("Nice")] },
+          { time:"10:00", activity:"Promenade des Anglais 再走一段", place:"Nice", transport:"步行 / 電車", estimate:"10–20 分鐘", fare:"EUR 0–2", maps:[gmap("Promenade des Anglais")] },
+          { time:"11:30", activity:"Matisse Museum（可選）", place:"Nice", transport:"巴士 / Taxi", estimate:"20–30 分鐘", fare:"EUR 2–20", maps:[gmap("Musée Matisse Nice")] },
+          { time:"13:00", activity:"午餐", place:"Nice", transport:"-", estimate:"-", fare:"-", maps:[gmap("Nice")] },
+          { time:"14:30", activity:"Jean Médecin 購物", place:"Nice", transport:"步行 / 電車", estimate:"10–20 分鐘", fare:"EUR 0–2", maps:[gmap("Avenue Jean Médecin Nice")] },
+          { time:"16:00", activity:"Port Lympia 散步", place:"Nice", transport:"步行 / 電車", estimate:"15–25 分鐘", fare:"EUR 0–2", maps:[gmap("Port Lympia Nice")] },
+          { time:"18:00", activity:"海邊 / 黃昏", place:"Nice", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Nice beach")] }
+        ]
+      },
+      {
+        day:9, date:"2026-11-30", city:"Nice → Amsterdam", title:"飛往阿姆斯特丹｜九條街、遊船、Dam Square、紅燈區",
+        intensity:"中等",
+        theme:"Arrival + canal + city night",
+        rainAlt:"若太累，可刪減 Dam Square 或紅燈區，只保留九條街＋晚餐。",
+        transitBudget:"Nice 市內至機場約 EUR 2–25；AMS 至市中心火車約 EUR 6–8",
+        rows:[
+          { time:"09:00", activity:"早餐", place:"Nice", transport:"-", estimate:"-", fare:"-", maps:[gmap("Nice")] },
+          { time:"10:00", activity:"最後散步 / 簡單採買", place:"Nice", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Nice")] },
+          { time:"10:45", activity:"回酒店取行李", place:"Nice", transport:"步行 / 電車", estimate:"-", fare:"-", maps:[gmap("DoubleTree by Hilton Nice Centre Iconic")] },
+          { time:"11:00", activity:"前往 NCE", place:"Nice Airport", transport:"Tram / Taxi", estimate:"20–35 分鐘", fare:"EUR 2–25", maps:[gmap("Nice Côte d'Azur Airport")] },
+          { time:"12:20", activity:"AF3177 起飛", place:"NCE → AMS", transport:"Flight", estimate:"2h05", fare:"已預訂", maps:[gmap("Amsterdam Schiphol Airport")] },
+          { time:"14:25", activity:"抵達 AMS", place:"Schiphol", transport:"-", estimate:"40–50 分鐘入境取行李", fare:"-", maps:[gmap("Amsterdam Schiphol Airport")] },
+          { time:"15:15", activity:"前往市區", place:"Schiphol → Amsterdam Centraal", transport:"Train", estimate:"15 分鐘", fare:"EUR 6–8", maps:[gmap("Amsterdam Centraal")] },
+          { time:"15:30", activity:"酒店 Check-in", place:"ibis Amsterdam Centre", transport:"步行", estimate:"2–5 分鐘", fare:"-", maps:[gmap("ibis Amsterdam Centre")] },
+          { time:"16:30–17:45", activity:"De 9 Straatjes", place:"Amsterdam", transport:"步行 / 電車", estimate:"15–25 分鐘", fare:"EUR 0–3", maps:[gmap("De 9 Straatjes")] },
+          { time:"18:00–19:00", activity:"Canal Cruise", place:"Amsterdam", transport:"步行", estimate:"10–15 分鐘", fare:"依船公司", maps:[gmap("Amsterdam Canal Cruise")] },
+          { time:"19:15–20:15", activity:"Dam Square", place:"Amsterdam", transport:"步行", estimate:"10–15 分鐘", fare:"-", maps:[gmap("Dam Square Amsterdam")] },
+          { time:"20:30–21:45", activity:"晚餐", place:"Restaurant Sampurna", transport:"步行 / 電車", estimate:"10–20 分鐘", fare:"EUR 0–3", maps:[gmap("Restaurant Sampurna Amsterdam")] },
+          { time:"22:00–23:00", activity:"紅燈區 De Wallen", place:"Amsterdam", transport:"步行", estimate:"10–15 分鐘", fare:"-", maps:[gmap("De Wallen Amsterdam")] }
+        ]
+      },
+      {
+        day:10, date:"2026-12-01", city:"Amsterdam", title:"風車村 + Van Gogh + Rijksmuseum + Jordaan",
+        intensity:"較滿",
+        theme:"Windmills + museums + canal district",
+        rainAlt:"若風車村天氣太差，可改為市區博物館日＋Foodhallen。",
+        transitBudget:"火車與市內交通約 EUR 20–35/人",
+        rows:[
+          { time:"08:30", activity:"早餐", place:"Amsterdam", transport:"-", estimate:"-", fare:"-", maps:[gmap("Amsterdam")] },
+          { time:"09:15", activity:"火車前往風車村", place:"Amsterdam Centraal → Zaandijk Zaanse Schans", transport:"Train", estimate:"17 分鐘", fare:"EUR 6–10", maps:[gmap("Zaanse Schans")] },
+          { time:"09:45–12:30", activity:"Zaanse Schans 風車村", place:"Zaandijk", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Zaanse Schans")] },
+          { time:"12:30–13:15", activity:"返回 Amsterdam", place:"Zaandijk → Amsterdam", transport:"Train", estimate:"17 分鐘", fare:"EUR 6–10", maps:[gmap("Amsterdam Centraal")] },
+          { time:"13:30–14:30", activity:"午餐", place:"Museumplein 一帶", transport:"電車 / 步行", estimate:"15–25 分鐘", fare:"EUR 0–3", maps:[gmap("Museumplein")] },
+          { time:"15:00–16:30", activity:"Van Gogh Museum", place:"Amsterdam", transport:"步行", estimate:"-", fare:"已購票 / 另購", maps:[gmap("Van Gogh Museum")] },
+          { time:"16:45–17:45", activity:"Rijksmuseum 精華參觀", place:"Amsterdam", transport:"步行", estimate:"-", fare:"已購票 / 另購", maps:[gmap("Rijksmuseum")] },
+          { time:"18:30–20:00", activity:"晚餐", place:"Moeders", transport:"電車 / 步行", estimate:"15–25 分鐘", fare:"EUR 0–3", maps:[gmap("Moeders Amsterdam")] },
+          { time:"20:00–21:30", activity:"Jordaan 夜間散步", place:"Amsterdam", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Jordaan Amsterdam")] }
+        ]
+      },
+      {
+        day:11, date:"2026-12-02", city:"Amsterdam → Munich", title:"Anne Frank + Jordaan + 飛 Munich",
+        intensity:"中等",
+        theme:"City center morning + flight",
+        rainAlt:"若天氣差，行程本身已以市中心室內為主，影響不大。",
+        transitBudget:"市內約 EUR 6–15；Centraal → Schiphol 約 EUR 6–8",
+        rows:[
+          { time:"08:30", activity:"早餐", place:"Amsterdam", transport:"-", estimate:"-", fare:"-", maps:[gmap("Amsterdam")] },
+          { time:"09:30–10:45", activity:"Anne Frank House", place:"Amsterdam", transport:"步行 / 電車", estimate:"10–20 分鐘", fare:"已購票 / 另購", maps:[gmap("Anne Frank House")] },
+          { time:"11:00–12:00", activity:"Jordaan 再逛", place:"Amsterdam", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Jordaan Amsterdam")] },
+          { time:"12:00–13:00", activity:"午餐", place:"Foodhallen / 市中心", transport:"電車 / 步行", estimate:"15–25 分鐘", fare:"EUR 0–3", maps:[gmap("Foodhallen Amsterdam")] },
+          { time:"13:30", activity:"回酒店取行李", place:"ibis Amsterdam Centre", transport:"電車 / 步行", estimate:"15–25 分鐘", fare:"EUR 0–3", maps:[gmap("ibis Amsterdam Centre")] },
+          { time:"14:00", activity:"前往 AMS", place:"Amsterdam Centraal → Schiphol", transport:"Train", estimate:"15 分鐘", fare:"EUR 6–8", maps:[gmap("Amsterdam Schiphol Airport")] },
+          { time:"17:50", activity:"KL1857 起飛", place:"AMS → MUC", transport:"Flight", estimate:"1h25", fare:"已預訂", maps:[gmap("Munich Airport")] },
+          { time:"19:15–20:00", activity:"抵達 Munich → 前往酒店", place:"Stay KooooK Munich City", transport:"S-Bahn / Taxi", estimate:"40–55 分鐘", fare:"EUR 4–50", maps:[gmap("Stay KooooK Munich City")] }
+        ]
+      },
+      {
+        day:12, date:"2026-12-03", city:"Munich", title:"新天鵝堡一日＋夜晚市集",
+        intensity:"較滿",
+        theme:"Castle day trip + beer hall + Christmas market",
+        rainAlt:"若天氣極差或體力不足，可改 BMW Museum / Deutsches Museum + Munich 市集。",
+        transitBudget:"Munich ↔ Füssen 火車來回約 EUR 40–80/人（視票種），巴士另計",
+        rows:[
+          { time:"07:30", activity:"早餐", place:"Munich", transport:"-", estimate:"-", fare:"-", maps:[gmap("Munich")] },
+          { time:"08:30", activity:"前往 Füssen", place:"Munich Hbf → Füssen", transport:"Train", estimate:"約 2 小時", fare:"EUR 40–80", maps:[gmap("Füssen")] },
+          { time:"10:45", activity:"巴士往 Schwangau", place:"Füssen → Schwangau", transport:"Bus", estimate:"10–15 分鐘", fare:"EUR 3–5", maps:[gmap("Neuschwanstein Castle")] },
+          { time:"11:30", activity:"Neuschwanstein Castle", place:"Schwangau", transport:"步行 / shuttle", estimate:"-", fare:"依門票", maps:[gmap("Neuschwanstein Castle")] },
+          { time:"13:30", activity:"午餐", place:"Schwangau", transport:"-", estimate:"-", fare:"-", maps:[gmap("Schwangau")] },
+          { time:"15:00", activity:"返回 Munich", place:"Füssen → Munich", transport:"Train", estimate:"約 2 小時", fare:"EUR 40–80", maps:[gmap("Munich Hbf")] },
+          { time:"19:00", activity:"晚餐", place:"Hofbräuhaus", transport:"S/U-Bahn / 步行", estimate:"15–25 分鐘", fare:"EUR 0–4", maps:[gmap("Hofbräuhaus München")] },
+          { time:"20:30", activity:"Marienplatz 聖誕市集", place:"Munich", transport:"步行", estimate:"10–15 分鐘", fare:"-", maps:[gmap("Marienplatz Munich")] }
+        ]
+      },
+      {
+        day:13, date:"2026-12-04", city:"Munich", title:"舊城、三座美教堂、皇宮、市集",
+        intensity:"中等",
+        theme:"Old Town + churches + palace",
+        rainAlt:"若下雨，教堂與 Residenz 本身很適合作室內主軸，可縮短戶外市集時間。",
+        transitBudget:"舊城多步行，約 EUR 0–8",
+        rows:[
+          { time:"09:00", activity:"早餐", place:"Munich", transport:"-", estimate:"-", fare:"-", maps:[gmap("Munich")] },
+          { time:"10:00", activity:"Marienplatz", place:"Munich", transport:"步行 / 電車", estimate:"15–25 分鐘", fare:"EUR 0–3", maps:[gmap("Marienplatz Munich")] },
+          { time:"10:15", activity:"Glockenspiel", place:"New Town Hall", transport:"步行", estimate:"-", fare:"-", maps:[gmap("New Town Hall Munich")] },
+          { time:"10:30", activity:"Frauenkirche", place:"Munich", transport:"步行", estimate:"5–10 分鐘", fare:"-", maps:[gmap("Frauenkirche Munich")] },
+          { time:"11:00", activity:"St. Peter’s Church", place:"Munich", transport:"步行", estimate:"8–12 分鐘", fare:"視登塔而定", maps:[gmap("St. Peter's Church Munich")] },
+          { time:"12:00", activity:"Viktualienmarkt 午餐", place:"Munich", transport:"步行", estimate:"5–10 分鐘", fare:"-", maps:[gmap("Viktualienmarkt")] },
+          { time:"13:30", activity:"Asamkirche", place:"Munich", transport:"步行", estimate:"10–15 分鐘", fare:"-", maps:[gmap("Asamkirche")] },
+          { time:"14:30", activity:"Residenz Palace", place:"Munich", transport:"步行", estimate:"15–20 分鐘", fare:"依門票", maps:[gmap("Munich Residenz")] },
+          { time:"17:00", activity:"聖誕市集 / 市中心收尾", place:"Munich", transport:"步行", estimate:"-", fare:"-", maps:[gmap("Munich Christmas Market")] },
+          { time:"19:00", activity:"晚餐", place:"Andechser am Dom", transport:"步行", estimate:"10–15 分鐘", fare:"-", maps:[gmap("Andechser am Dom")] }
+        ]
+      },
+      {
+        day:14, date:"2026-12-05", city:"Munich → Hong Kong", title:"回程日",
+        intensity:"輕鬆",
+        theme:"Return flight",
+        rainAlt:"回程日不受影響。",
+        transitBudget:"機場交通約 EUR 4–50",
+        rows:[
+          { time:"07:30", activity:"早餐", place:"Munich", transport:"-", estimate:"-", fare:"-", maps:[gmap("Munich")] },
+          { time:"08:30", activity:"前往機場", place:"Munich → MUC", transport:"S-Bahn / Taxi", estimate:"40–60 分鐘", fare:"EUR 4–50", maps:[gmap("Munich Airport")] },
+          { time:"09:30", activity:"抵達機場", place:"MUC", transport:"-", estimate:"-", fare:"-", maps:[gmap("Munich Airport")] },
+          { time:"12:00", activity:"CX300 起飛", place:"MUC → HKG", transport:"Flight", estimate:"-", fare:"已預訂", maps:[gmap("Hong Kong International Airport")] }
+        ]
+      }
+    ];
+
+    const foodData = [
+      {city:"Paris",name:"Le Comptoir du Relais",tag:["Bistro","Classic"],note:"經典巴黎小酒館，適合午餐或較早晚餐。",q:"Le Comptoir du Relais Paris"},
+      {city:"Paris",name:"Benoit",tag:["Classic","French"],note:"老派法式經典，適合想吃傳統菜式。",q:"Benoit Paris"},
+      {city:"Paris",name:"Du Pain et des Idées",tag:["Bakery","Dessert"],note:"可頌與麵包名店。",q:"Du Pain et des Idées Paris"},
+      {city:"Nice",name:"Chez Pipo",tag:["Local","Snack"],note:"Nice 最有代表性的 socca。",q:"Chez Pipo Nice"},
+      {city:"Nice",name:"Boccaccio",tag:["Seafood","Dinner"],note:"海鮮與義式融合，適合 Nice 晚餐。",q:"Boccaccio Nice"},
+      {city:"Nice",name:"Le Plongeoir",tag:["Romantic","Seafood"],note:"海上餐廳，適合情侶。",q:"Le Plongeoir Nice"},
+      {city:"Nice",name:"Peixes",tag:["Seafood","Casual"],note:"午餐或輕晚餐都適合。",q:"Peixes Nice"},
+      {city:"Monaco",name:"Café de Paris Monte-Carlo",tag:["Cafe","Scenic"],note:"地標性場景。",q:"Café de Paris Monte-Carlo"},
+      {city:"Amsterdam",name:"Restaurant Sampurna",tag:["Indonesian","Dinner"],note:"Rijsttafel 代表選擇。",q:"Restaurant Sampurna Amsterdam"},
+      {city:"Amsterdam",name:"Moeders",tag:["Dutch","Dinner"],note:"荷蘭家庭菜。",q:"Moeders Amsterdam"},
+      {city:"Amsterdam",name:"The Pantry",tag:["Dutch","Lunch"],note:"荷蘭家常料理。",q:"The Pantry Amsterdam"},
+      {city:"Amsterdam",name:"Foodhallen",tag:["Market","Casual"],note:"室內 food market，適合 flight day。",q:"Foodhallen Amsterdam"},
+      {city:"Munich",name:"Hofbräuhaus",tag:["Beer Hall","Classic"],note:"最經典 Munich 啤酒館之一。",q:"Hofbräuhaus München"},
+      {city:"Munich",name:"Augustiner Keller",tag:["Beer Hall","Classic"],note:"抵達晚餐很合適。",q:"Augustiner-Keller München"},
+      {city:"Munich",name:"Andechser am Dom",tag:["Bavarian","Dinner"],note:"舊城區晚餐好選擇。",q:"Andechser am Dom München"},
+      {city:"Munich",name:"Café Frischhut",tag:["Dessert","Local"],note:"Schmalznudel 必試。",q:"Café Frischhut München"}
+    ];
+
+    const flexData = [
+      {
+        city:"Paris",
+        title:"雨天 / 太累備案",
+        logic:"減少戶外步行，把重點換到博物館 / 百貨 / café。",
+        items:[
+          {name:"奧賽博物館 Musée d'Orsay", map:gmap("Musée d'Orsay")},
+          {name:"Centre Pompidou", map:gmap("Centre Pompidou")},
+          {name:"老佛爺 / 春天百貨加長逛", map:gmap("Galeries Lafayette Haussmann")},
+          {name:"提早晚餐回酒店", map:gmap("Paris")}
+        ]
+      },
+      {
+        city:"Nice",
+        title:"風大 / 下雨備案",
+        logic:"縮短海濱段，保留老城、美食、酒莊或室內展館。",
+        items:[
+          {name:"Musée Matisse", map:gmap("Musée Matisse Nice")},
+          {name:"Old Town café + 市集慢逛", map:gmap("Vieux Nice")},
+          {name:"若天氣差，Monaco / Menton 可擇一", map:gmap("Monaco")}
+        ]
+      },
+      {
+        city:"Amsterdam",
+        title:"下雨備案",
+        logic:"風車村天氣差時，把時間放回市區博物館與室內 food market。",
+        items:[
+          {name:"Van Gogh Museum", map:gmap("Van Gogh Museum")},
+          {name:"Rijksmuseum", map:gmap("Rijksmuseum")},
+          {name:"Foodhallen", map:gmap("Foodhallen Amsterdam")},
+          {name:"Canal Cruise 改晚一點 / 有頂船", map:gmap("Amsterdam Canal Cruise")}
+        ]
+      },
+      {
+        city:"Munich",
+        title:"雨雪 / 體力不足備案",
+        logic:"如不去新天鵝堡，可改成 Munich 市區博物館＋市集。",
+        items:[
+          {name:"BMW Museum", map:gmap("BMW Museum Munich")},
+          {name:"Deutsches Museum", map:gmap("Deutsches Museum")},
+          {name:"Marienplatz Christmas Market", map:gmap("Marienplatz Munich")},
+          {name:"室內啤酒館取暖", map:gmap("Hofbräuhaus München")}
+        ]
+      }
+    ];
+
+    const SHOP_KEY = "javis_trip_shop_v1";
+    const NOTES_KEY = "javis_trip_shop_notes_v1";
+    const shoppingDefaults = [
+      {id:"FRAGRANCE",name:"香氛",price:120,qty:1,checked:true},
+      {id:"BEAUTY",name:"美妝",price:90,qty:1,checked:true},
+      {id:"FOOD",name:"食品 / 果醬 / 餅乾",price:35,qty:2,checked:true},
+      {id:"CHOCOLATE",name:"巧克力 / 甜點禮盒",price:45,qty:2,checked:true},
+      {id:"WINE",name:"酒（葡萄酒 / 香檳）",price:60,qty:1,checked:false},
+      {id:"OTHER",name:"其他伴手禮",price:25,qty:2,checked:false}
+    ];
+
+    const COST_KEY = "javis_trip_costs_v1";
+    const costDefaults = [
+      {on:true,cat:"Confirmed Flights",item:"Paris → Nice",price:2570,qty:1,currency:"HKD"},
+      {on:true,cat:"Confirmed Hotels",item:"Nice hotel (5 nights)",price:6540,qty:1,currency:"HKD"},
+      {on:true,cat:"Confirmed Flights",item:"Nice → Amsterdam",price:3070,qty:1,currency:"HKD"},
+      {on:true,cat:"Confirmed Hotels",item:"Amsterdam hotel",price:2383,qty:1,currency:"HKD"},
+      {on:true,cat:"Confirmed Flights",item:"Amsterdam → Munich",price:3245,qty:1,currency:"HKD"},
+      {on:true,cat:"Confirmed Hotels",item:"Munich hotel",price:3433,qty:1,currency:"HKD"},
+
+      {on:true,cat:"Estimated Tickets",item:"Versailles (2 pax)",price:40,qty:1,currency:"EUR"},
+      {on:true,cat:"Estimated Tours",item:"Mont Saint-Michel Day Tour (2 pax)",price:260,qty:1,currency:"EUR"},
+      {on:true,cat:"Estimated Wine",item:"Château de Crémat tasting (2 pax)",price:80,qty:1,currency:"EUR"},
+      {on:true,cat:"Estimated Tickets",item:"Van Gogh Museum (2 pax)",price:50,qty:1,currency:"EUR"},
+      {on:true,cat:"Estimated Tickets",item:"Rijksmuseum (2 pax)",price:50,qty:1,currency:"EUR"},
+      {on:true,cat:"Estimated Tickets",item:"Anne Frank House (2 pax)",price:33,qty:1,currency:"EUR"},
+      {on:true,cat:"Estimated Tickets",item:"Neuschwanstein Castle (2 pax)",price:46,qty:1,currency:"EUR"},
+      {on:true,cat:"Estimated Local Transport",item:"City transport + regional trains",price:300,qty:1,currency:"EUR"}
+    ];
+
+    const packTemplate = [
+      {group:"證件與金融",items:["護照（有效期≥6個月）","機票 / 酒店資料","保險單","信用卡 / 備用卡","少量現金（EUR）"]},
+      {group:"電子與充電",items:["萬用轉插","手機充電線","行動電源","耳機","eSIM / 漫遊設定"]},
+      {group:"冬季衣物",items:["保暖外套","保暖內層","圍巾 / 手套 / 帽","防滑好走鞋"]},
+      {group:"個人用品與藥物",items:["常用藥","創可貼","牙刷牙膏","保濕用品","隱形眼鏡用品"]},
+      {group:"旅途便利",items:["折疊袋","雨具","保溫水瓶","退稅收據資料夾","行李秤"]}
+    ];
+    const PACK_KEY = "javis_trip_pack_v1";
+
+    /***********************
+     * Render Overview
+     ************************/
+    function renderOverview(){
+      const tbody = $('#overviewTable');
+      tbody.innerHTML = "";
+      dailyTrips.forEach(d => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2 px-3 font-semibold mono">Day ${d.day}</td>
+          <td class="py-2 px-3 mono">${d.date}</td>
+          <td class="py-2 px-3">${d.city}</td>
+          <td class="py-2 px-3">${d.title}</td>
+          <td class="py-2 px-3">${intensityPill(d.intensity)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const confirmed = bookings.filter(b => typeof b.cost === "number").reduce((a,b)=>a+b.cost,0);
+      $('#confirmedExpenseTop').textContent = fmt(confirmed);
+      $('#confirmedCount').textContent = bookings.length;
+    }
+
+    /***********************
+     * Render Bookings
+     ************************/
+    function renderBookings(){
+      const wrap = $('#bookingCards');
+      wrap.innerHTML = "";
+      bookings.forEach(b => {
+        const mapsHtml = (b.maps || []).map((m,i)=> `<a class="link text-sm" href="${m}" target="_blank" rel="noopener">Maps ${i+1}</a>`).join(' · ');
+        const card = document.createElement('div');
+        card.className = "rounded-2xl border border-slate-200 bg-white/70 p-4";
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="badge rounded-full px-3 py-1 text-xs bg-slate-50">${b.type === "flight" ? "Flight" : "Hotel"}</span>
+                <span class="badge rounded-full px-3 py-1 text-xs bg-slate-50">${b.city}</span>
+              </div>
+              <div class="mt-2 font-semibold">${b.title}</div>
+              <div class="mt-1 text-sm text-slate-700">${b.provider}${b.code && b.code !== "-" ? ` · ${b.code}` : ""}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-500">費用</div>
+              <div class="font-semibold mono">${typeof b.cost === "number" ? `${b.currency} ${fmt(b.cost)}` : "-"}</div>
+            </div>
+          </div>
+          <div class="mt-3 grid sm:grid-cols-2 gap-3 text-sm">
+            <div class="rounded-xl border border-slate-200 bg-white/70 p-3">
+              <div class="text-xs text-slate-500">日期</div>
+              <div class="mt-1 mono">${b.date}</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white/70 p-3">
+              <div class="text-xs text-slate-500">平台 / 訂單</div>
+              <div class="mt-1">${b.platform || "-"}${b.order && b.order !== "-" ? ` · ${b.order}` : ""}</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white/70 p-3">
+              <div class="text-xs text-slate-500">出發 / Check-in</div>
+              <div class="mt-1 mono">${b.depart || "-"}</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white/70 p-3">
+              <div class="text-xs text-slate-500">抵達 / Check-out</div>
+              <div class="mt-1 mono">${b.arrive || "-"}</div>
+            </div>
+          </div>
+          <div class="mt-3 text-sm">${mapsHtml}</div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    /***********************
+     * Daily Cards
+     ************************/
+    function renderDaily(filterText=""){
+      const wrap = $('#dayCards');
+      const q = (filterText || "").trim().toLowerCase();
+      wrap.innerHTML = "";
+
+      dailyTrips.forEach(d => {
+        const blob = JSON.stringify(d).toLowerCase();
+        if(q && !blob.includes(q)) return;
+
+        const card = document.createElement('div');
+        card.className = "rounded-2xl border border-slate-200 bg-white/60 overflow-hidden";
+        card.dataset.day = d.day;
+
+        card.innerHTML = `
+          <button class="dayToggle w-full text-left px-4 py-4 flex items-start justify-between gap-3 hover:bg-white/60">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-semibold mono">Day ${d.day}</span>
+                <span class="text-slate-600 mono text-sm">${d.date}</span>
+                <span class="badge rounded-full px-3 py-1 text-xs bg-white/70">${d.city}</span>
+                ${intensityPill(d.intensity)}
+              </div>
+              <div class="mt-1 font-semibold">${d.title}</div>
+              <div class="mt-1 text-xs text-slate-600">${d.theme}</div>
+            </div>
+            <div class="shrink-0 text-slate-700 mono text-lg">＋</div>
+          </button>
+        `;
+
+        const body = document.createElement('div');
+        body.className = "dayBody hidden px-4 pb-4";
+        body.innerHTML = `
+          <div class="grid lg:grid-cols-3 gap-4 mt-2">
+            <div class="lg:col-span-2 overflow-x-auto rounded-xl border border-slate-200 bg-white/75">
+              <table class="min-w-[980px] w-full text-sm">
+                <thead>
+                  <tr class="text-left text-slate-600">
+                    <th class="py-2 px-3">時間</th>
+                    <th class="py-2 px-3">行程</th>
+                    <th class="py-2 px-3">地點</th>
+                    <th class="py-2 px-3">交通</th>
+                    <th class="py-2 px-3">預估時間</th>
+                    <th class="py-2 px-3">預估票價</th>
+                    <th class="py-2 px-3">Maps</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${d.rows.map(r => `
+                    <tr>
+                      <td class="py-2 px-3 mono whitespace-nowrap">${r.time}</td>
+                      <td class="py-2 px-3">${r.activity}</td>
+                      <td class="py-2 px-3">${r.place}</td>
+                      <td class="py-2 px-3">${r.transport}</td>
+                      <td class="py-2 px-3">${r.estimate}</td>
+                      <td class="py-2 px-3 mono">${r.fare}</td>
+                      <td class="py-2 px-3">${(r.maps || []).map((m, i) => `<a class="link text-xs" href="${m}" target="_blank" rel="noopener">Link ${i+1}</a>`).join(" · ")}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="space-y-3">
+              <div class="rounded-xl border border-slate-200 bg-white/75 p-4">
+                <div class="text-xs text-slate-500">行程強度</div>
+                <div class="mt-2">${intensityPill(d.intensity)}</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white/75 p-4">
+                <div class="text-xs text-slate-500">交通預算</div>
+                <div class="mt-2 text-sm text-slate-700">${d.transitBudget}</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white/75 p-4">
+                <div class="text-xs text-slate-500">雨天 / 疲累備案</div>
+                <div class="mt-2 text-sm text-slate-700">${d.rainAlt}</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white/75 p-4">
+                <div class="text-xs text-slate-500">餐飲安排</div>
+                <div class="mt-2 text-sm text-slate-700">請到「美食地圖」分頁按城市篩選查看。</div>
+              </div>
+            </div>
+          </div>
+        `;
+        card.appendChild(body);
+        wrap.appendChild(card);
+      });
+    }
+
+    $('#dayCards').addEventListener('click', (e) => {
+      const btn = e.target.closest('.dayToggle');
+      if(!btn) return;
+      const card = btn.closest('[data-day]');
+      const body = card.querySelector('.dayBody');
+      const icon = btn.querySelector('.mono.text-lg');
+      const isOpen = !body.classList.contains('hidden');
+      body.classList.toggle('hidden', isOpen);
+      if(icon) icon.textContent = isOpen ? "＋" : "－";
+    });
+
+    $('#dailySearch').addEventListener('input', (e) => renderDaily(e.target.value));
+    $('#btnExpandAll').addEventListener('click', () => {
+      showSection('daily');
+      $$('.dayBody', $('#dayCards')).forEach(b => b.classList.remove('hidden'));
+      $$('.dayToggle .mono.text-lg', $('#dayCards')).forEach(i => i.textContent = "－");
+    });
+    $('#btnCollapseAll').addEventListener('click', () => {
+      showSection('daily');
+      $$('.dayBody', $('#dayCards')).forEach(b => b.classList.add('hidden'));
+      $$('.dayToggle .mono.text-lg', $('#dayCards')).forEach(i => i.textContent = "＋");
+    });
+
+    function jumpNearestDay(){
+      const today = new Date();
+      const nearest = dailyTrips
+        .map(d => ({ day:d.day, diff:Math.abs(new Date(d.date + "T00:00:00") - today) }))
+        .sort((a,b)=>a.diff-b.diff)[0];
+      showSection('daily');
+      setTimeout(() => {
+        const el = $('[data-day="'+(nearest?.day || 1)+'"]', $('#dayCards'));
+        if(el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+      }, 80);
+    }
+    $('#btnJumpNearest').addEventListener('click', jumpNearestDay);
+
+    /***********************
+     * Transport
+     ************************/
+    function renderTransport(){
+      const tbody = $('#transportTable');
+      tbody.innerHTML = "";
+      intercity.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2 px-3 mono">${r.date}</td>
+          <td class="py-2 px-3">${r.route}</td>
+          <td class="py-2 px-3">${r.mode}</td>
+          <td class="py-2 px-3 mono">${r.depart}</td>
+          <td class="py-2 px-3 mono">${r.arrive}</td>
+          <td class="py-2 px-3">${r.note}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const hotelWrap = $('#hotelLocationCards');
+      hotelWrap.innerHTML = "";
+      hotelsSummary.forEach(h => {
+        const div = document.createElement('div');
+        div.className = "rounded-xl border border-slate-200 bg-white/70 p-3";
+        div.innerHTML = `
+          <div class="font-semibold">${h.title}</div>
+          <div class="mt-1 text-sm text-slate-700">${h.note}</div>
+          <ul class="mt-2 text-sm text-slate-700 list-disc pl-5 space-y-1">
+            ${h.bullets.map(b => `<li>${b}</li>`).join("")}
+          </ul>
+          <div class="mt-2 text-sm"><a class="link" href="${h.map}" target="_blank" rel="noopener">Google Maps</a></div>
+        `;
+        hotelWrap.appendChild(div);
+      });
+
+      const adviceWrap = $('#transferAdvice');
+      adviceWrap.innerHTML = transferAdvice.map(t => `<div class="rounded-xl border border-slate-200 bg-white/70 p-3">${t}</div>`).join("");
+    }
+
+    /***********************
+     * Food
+     ************************/
+    const foodCitySel = $('#foodCity');
+    const foodTagSel = $('#foodTag');
+    const foodSearch = $('#foodSearch');
+
+    function uniq(arr){ return Array.from(new Set(arr)); }
+
+    function buildFoodFilters(){
+      uniq(foodData.map(x => x.city)).sort().forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c; opt.textContent = c;
+        foodCitySel.appendChild(opt);
+      });
+      uniq(foodData.flatMap(x => x.tag)).sort().forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t; opt.textContent = t;
+        foodTagSel.appendChild(opt);
+      });
+    }
+
+    function renderFood(){
+      const city = foodCitySel.value;
+      const tag = foodTagSel.value;
+      const q = (foodSearch.value || "").trim().toLowerCase();
+
+      const list = $('#foodList');
+      list.innerHTML = "";
+
+      const filtered = foodData.filter(x => {
+        const okCity = city === "ALL" || x.city === city;
+        const okTag = tag === "ALL" || x.tag.includes(tag);
+        const blob = (x.city + " " + x.name + " " + x.note + " " + x.tag.join(" ")).toLowerCase();
+        const okQ = !q || blob.includes(q);
+        return okCity && okTag && okQ;
+      });
+
+      if(!filtered.length){
+        list.innerHTML = `<div class="rounded-2xl border border-slate-200 bg-white/60 p-4 text-sm text-slate-700">沒有符合條件的結果。</div>`;
+        return;
+      }
+
+      filtered.forEach(x => {
+        const div = document.createElement('div');
+        div.className = "rounded-2xl border border-slate-200 bg-white/70 p-4";
+        div.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge rounded-full px-3 py-1 text-xs bg-slate-50">${x.city}</span>
+            ${x.tag.map(t => `<span class="badge rounded-full px-3 py-1 text-xs bg-white/70">${t}</span>`).join("")}
+          </div>
+          <div class="mt-2 font-semibold">${x.name}</div>
+          <div class="mt-1 text-sm text-slate-700">${x.note}</div>
+          <div class="mt-2 text-sm"><a class="link" href="${gmap(x.q)}" target="_blank" rel="noopener">Google Maps</a></div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    foodCitySel.addEventListener('change', renderFood);
+    foodTagSel.addEventListener('change', renderFood);
+    foodSearch.addEventListener('input', renderFood);
+
+    /***********************
+     * Shopping
+     ************************/
+    let shoppingState = loadLS(SHOP_KEY, shoppingDefaults);
+    const shoppingRows = $('#shoppingRows');
+    const shoppingSubtotalEl = $('#shoppingSubtotal');
+    const shoppingCountEl = $('#shoppingCount');
+    const shoppingQtyTotalEl = $('#shoppingQtyTotal');
+    const shoppingNotes = $('#shoppingNotes');
+
+    shoppingNotes.value = loadLS(NOTES_KEY, "");
+    shoppingNotes.addEventListener('input', () => saveLS(NOTES_KEY, shoppingNotes.value));
+
+    function calcShopping(){
+      let subtotal = 0, count = 0, qtyTotal = 0;
+      shoppingState.forEach(it => {
+        if(it.checked){
+          count += 1;
+          qtyTotal += Number(it.qty || 0);
+          subtotal += Number(it.price || 0) * Number(it.qty || 0);
+        }
+      });
+      shoppingSubtotalEl.textContent = fmt(subtotal);
+      shoppingCountEl.textContent = count;
+      shoppingQtyTotalEl.textContent = qtyTotal;
+    }
+
+    function renderShopping(){
+      shoppingRows.innerHTML = "";
+      shoppingState.forEach((it, idx) => {
+        const line = it.checked ? Number(it.price || 0) * Number(it.qty || 0) : 0;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2 px-3"><input type="checkbox" data-idx="${idx}" data-field="checked" ${it.checked ? "checked" : ""}></td>
+          <td class="py-2 px-3">${it.name}</td>
+          <td class="py-2 px-3"><input class="w-24 rounded-lg border border-slate-200 bg-white px-2 py-1 mono" type="number" min="0" step="1" data-idx="${idx}" data-field="price" value="${it.price}"></td>
+          <td class="py-2 px-3"><input class="w-20 rounded-lg border border-slate-200 bg-white px-2 py-1 mono" type="number" min="0" step="1" data-idx="${idx}" data-field="qty" value="${it.qty}"></td>
+          <td class="py-2 px-3 mono">€ ${fmt(line)}</td>
+        `;
+        shoppingRows.appendChild(tr);
+      });
+      saveLS(SHOP_KEY, shoppingState);
+      calcShopping();
+    }
+
+    shoppingRows.addEventListener('input', (e) => {
+      const el = e.target;
+      const idx = Number(el.dataset.idx);
+      const field = el.dataset.field;
+      if(Number.isNaN(idx) || !field) return;
+
+      if(field === "checked") shoppingState[idx].checked = el.checked;
+      if(field === "price") shoppingState[idx].price = Number(el.value || 0);
+      if(field === "qty") shoppingState[idx].qty = Number(el.value || 0);
+      renderShopping();
+    });
+
+    $('#btnResetShopping').addEventListener('click', () => {
+      shoppingState = JSON.parse(JSON.stringify(shoppingDefaults));
+      saveLS(SHOP_KEY, shoppingState);
+      saveLS(NOTES_KEY, "");
+      shoppingNotes.value = "";
+      renderShopping();
+    });
+
+    /***********************
+     * Costs
+     ************************/
+    let costsState = loadLS(COST_KEY, costDefaults);
+    const costRows = $('#costRows');
+    const costTotalEl = $('#costTotal');
+    const costBreakdownEl = $('#costBreakdown');
+    const confirmedExpenseCard = $('#confirmedExpenseCard');
+    let costChart;
+
+    function subtotal(row){
+      return row.on ? Number(row.price || 0) * Number(row.qty || 0) : 0;
+    }
+
+    function renderCosts(){
+      costRows.innerHTML = "";
+      costsState.forEach((r, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2 px-3"><input type="checkbox" data-idx="${idx}" data-field="on" ${r.on ? "checked" : ""}></td>
+          <td class="py-2 px-3">${r.cat}</td>
+          <td class="py-2 px-3">${r.item}</td>
+          <td class="py-2 px-3"><input class="w-24 rounded-lg border border-slate-200 bg-white px-2 py-1 mono" type="number" min="0" step="1" data-idx="${idx}" data-field="price" value="${r.price}"></td>
+          <td class="py-2 px-3"><input class="w-20 rounded-lg border border-slate-200 bg-white px-2 py-1 mono" type="number" min="0" step="1" data-idx="${idx}" data-field="qty" value="${r.qty}"></td>
+          <td class="py-2 px-3">${r.currency}</td>
+          <td class="py-2 px-3 mono">${r.currency} ${fmt(subtotal(r))}</td>
+        `;
+        costRows.appendChild(tr);
+      });
+
+      saveLS(COST_KEY, costsState);
+
+      const confirmed = bookings.filter(b => typeof b.cost === "number").reduce((a,b)=>a+b.cost,0);
+      confirmedExpenseCard.textContent = fmt(confirmed);
+
+      let totalText = [];
+      let byCat = {};
+      costsState.forEach(r => {
+        const sub = subtotal(r);
+        if(!byCat[r.cat]) byCat[r.cat] = {};
+        byCat[r.cat][r.currency] = (byCat[r.cat][r.currency] || 0) + sub;
+      });
+
+      costBreakdownEl.innerHTML = "";
+      Object.keys(byCat).sort().forEach(cat => {
+        const div = document.createElement('div');
+        div.className = "rounded-xl border border-slate-200 bg-white/70 px-3 py-2";
+        div.innerHTML = `
+          <div class="font-medium">${cat}</div>
+          <div class="mt-1 text-sm mono">${Object.entries(byCat[cat]).map(([cur,val]) => `${cur} ${fmt(val)}`).join(" · ")}</div>
+        `;
+        costBreakdownEl.appendChild(div);
+      });
+
+      const hkdTotal = costsState.filter(r => r.on && r.currency === "HKD").reduce((a,b)=>a + subtotal(b), 0);
+      const eurTotal = costsState.filter(r => r.on && r.currency === "EUR").reduce((a,b)=>a + subtotal(b), 0);
+      costTotalEl.textContent = `HKD ${fmt(hkdTotal)} · EUR ${fmt(eurTotal)}`;
+
+      const ctx = $('#costChart').getContext('2d');
+      if(costChart) costChart.destroy();
+      costChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['HKD Total', 'EUR Total'],
+          datasets: [{ data: [hkdTotal, eurTotal] }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display:false },
+            tooltip: { enabled:true }
+          },
+          scales: {
+            y: { beginAtZero:true }
+          }
+        }
+      });
+    }
+
+    costRows.addEventListener('input', (e) => {
+      const el = e.target;
+      const idx = Number(el.dataset.idx);
+      const field = el.dataset.field;
+      if(Number.isNaN(idx) || !field) return;
+      if(field === "on") costsState[idx].on = el.checked;
+      if(field === "price") costsState[idx].price = Number(el.value || 0);
+      if(field === "qty") costsState[idx].qty = Number(el.value || 0);
+      renderCosts();
+    });
+
+    $('#btnResetCosts').addEventListener('click', () => {
+      costsState = JSON.parse(JSON.stringify(costDefaults));
+      saveLS(COST_KEY, costsState);
+      renderCosts();
+    });
+
+    /***********************
+     * Flex
+     ************************/
+    function renderFlex(){
+      const wrap = $('#flexCards');
+      wrap.innerHTML = "";
+      flexData.forEach(c => {
+        const div = document.createElement('div');
+        div.className = "rounded-2xl border border-slate-200 bg-white/70 p-4";
+        div.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">${c.city}｜${c.title}</div>
+            <span class="badge rounded-full px-3 py-1 text-xs bg-slate-50">備案</span>
+          </div>
+          <div class="mt-2 text-sm text-slate-700">${c.logic}</div>
+          <ul class="mt-3 space-y-2 text-sm">
+            ${c.items.map(it => `
+              <li class="flex items-start justify-between gap-2 rounded-xl border border-slate-200 bg-white/70 p-3">
+                <span>${it.name}</span>
+                <a class="link shrink-0" href="${it.map}" target="_blank" rel="noopener">Maps</a>
+              </li>
+            `).join("")}
+          </ul>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    /***********************
+     * Packing List
+     ************************/
+    let packState = loadLS(PACK_KEY, null);
+    if(!packState){
+      packState = packTemplate.map(g => ({
+        group:g.group,
+        items:g.items.map(name => ({ name, done:false }))
+      }));
+      saveLS(PACK_KEY, packState);
+    }
+
+    function renderPack(){
+      const wrap = $('#packList');
+      wrap.innerHTML = "";
+      packState.forEach((g, gi) => {
+        const div = document.createElement('div');
+        div.className = "rounded-2xl border border-slate-200 bg-white/70 p-3";
+        div.innerHTML = `
+          <div class="font-semibold">${g.group}</div>
+          <div class="mt-2 space-y-2">
+            ${g.items.map((it, ii) => `
+              <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" data-gi="${gi}" data-ii="${ii}" ${it.done ? "checked" : ""}>
+                <span class="${it.done ? 'line-through text-slate-400' : 'text-slate-700'}">${it.name}</span>
+              </label>
+            `).join("")}
+          </div>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    $('#packList').addEventListener('change', (e) => {
+      const el = e.target;
+      if(el.type !== "checkbox") return;
+      const gi = Number(el.dataset.gi);
+      const ii = Number(el.dataset.ii);
+      if(Number.isNaN(gi) || Number.isNaN(ii)) return;
+      packState[gi].items[ii].done = el.checked;
+      saveLS(PACK_KEY, packState);
+      renderPack();
+    });
+
+    $('#btnResetPack').addEventListener('click', () => {
+      packState = packTemplate.map(g => ({
+        group:g.group,
+        items:g.items.map(name => ({ name, done:false }))
+      }));
+      saveLS(PACK_KEY, packState);
+      renderPack();
+    });
+
+    /***********************
+     * Init
+     ************************/
+    buildFoodFilters();
+    renderOverview();
+    renderBookings();
+    renderDaily();
+    renderTransport();
+    renderFood();
+    renderShopping();
+    renderCosts();
+    renderFlex();
+    renderPack();
+    showSection('overview');
+  </script>
+</body>
+</html>
